@@ -1,133 +1,696 @@
 <!DOCTYPE html>
-<html lang="en-us">
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Unity Web Player | Verdant Orbit (MO)</title>
-    <link rel="shortcut icon" href="TemplateData/favicon.ico">
-    <link rel="stylesheet" href="TemplateData/style.css">
-  </head>
-  <body>
-    <div id="unity-container" class="unity-desktop">
-      <canvas id="unity-canvas" width=960 height=600 tabindex="-1"></canvas>
-      <div id="unity-loading-bar">
-        <div id="unity-logo"></div>
-        <div id="unity-progress-bar-empty">
-          <div id="unity-progress-bar-full"></div>
-        </div>
-      </div>
-      <div id="unity-warning"> </div>
-      <div id="unity-footer">
-        <div id="unity-logo-title-footer"></div>
-        <div id="unity-fullscreen-button"></div>
-        <div id="unity-build-title">Verdant Orbit (MO)</div>
-      </div>
-    </div>
-    <script>
-      var canvas = document.querySelector("#unity-canvas");
+<html lang="en-au">
 
-      // Shows a temporary message banner/ribbon for a few seconds, or
-      // a permanent error message on top of the canvas if type=='error'.
-      // If type=='warning', a yellow highlight color is used.
-      // Modify or remove this function to customize the visually presented
-      // way that non-critical warnings and error messages are presented to the
-      // user.
-      function unityShowBanner(msg, type) {
-        var warningBanner = document.querySelector("#unity-warning");
-        function updateBannerVisibility() {
-          warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
-        }
-        var div = document.createElement('div');
-        div.innerHTML = msg;
-        warningBanner.appendChild(div);
-        if (type == 'error') div.style = 'background: red; padding: 10px;';
-        else {
-          if (type == 'warning') div.style = 'background: yellow; padding: 10px;';
-          setTimeout(function() {
-            warningBanner.removeChild(div);
-            updateBannerVisibility();
-          }, 5000);
-        }
-        updateBannerVisibility();
+<head>
+
+  <meta charset="utf-8">
+
+  <meta http-equiv="Content-Type"
+        content="text/html; charset=utf-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+
+  <title>Verdant Orbit | Saayer Javed</title>
+
+  <link rel="shortcut icon"
+        href="TemplateData/favicon.ico">
+
+  <link rel="stylesheet"
+        href="TemplateData/style.css">
+
+  <style>
+
+    :root {
+      --page: #faf9f6;
+      --ink: #242527;
+      --muted: #61676d;
+      --line: #e4e4df;
+      --blue: #285781;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont,
+                   "Segoe UI", Arial, sans-serif;
+    }
+
+    .page-wrapper {
+      width: min(100% - 32px, 960px);
+      margin: 0 auto;
+      padding: 30px 0 50px;
+    }
+
+    .back-link {
+      display: inline-block;
+      color: var(--blue);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      margin-bottom: 22px;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .game-heading {
+      margin-bottom: 22px;
+    }
+
+    .game-heading h1 {
+      font-size: 32px;
+      letter-spacing: -1px;
+      margin: 0 0 8px;
+      font-weight: 650;
+    }
+
+    .game-heading p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /*unity game*/
+
+    #unity-container.unity-desktop,
+    #unity-container.unity-mobile {
+      position: relative;
+      top: auto;
+      left: auto;
+      transform: none;
+      width: 100%;
+      height: auto;
+    }
+
+    #unity-canvas {
+      display: block;
+      width: 100% !important;
+      height: auto !important;
+      aspect-ratio: 960 / 600;
+      background: #231f20;
+      border-radius: 6px;
+      outline: none;
+    }
+
+    #unity-footer {
+      position: relative;
+      height: 38px;
+      display: block;
+      margin-top: 6px;
+    }
+
+    /*controls section*/
+
+    .controls-section {
+      margin-top: 30px;
+      padding: 25px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .controls-section h2 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 650;
+      letter-spacing: -.5px;
+    }
+
+    .controls-description {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0 0 24px;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .control-card {
+      background: #faf9f6;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 20px 12px;
+      min-height: 155px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .control-keys {
+      min-height: 68px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+
+    .key-row {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 8px;
+      background: white;
+      border: 1px solid #bfc5ca;
+      border-bottom: 3px solid #bfc5ca;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 650;
+      color: #333;
+      font-family: inherit;
+    }
+
+    .space-key {
+      min-width: 105px;
+    }
+
+    .control-card h3 {
+      font-size: 15px;
+      margin: 0 0 5px;
+      font-weight: 650;
+    }
+
+    .control-card p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /*mouse icons*/
+
+    .mouse {
+      width: 34px;
+      height: 49px;
+      border: 2px solid #50575d;
+      border-radius: 16px;
+      background: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mouse-left {
+      position: absolute;
+      width: 50%;
+      height: 22px;
+      top: 0;
+      left: 0;
+      background: var(--blue);
+      border-bottom: 2px solid #50575d;
+    }
+
+    .mouse-divider {
+      position: absolute;
+      width: 2px;
+      height: 23px;
+      background: #50575d;
+      top: 0;
+      left: calc(50% - 1px);
+    }
+
+    .mouse-wheel {
+      width: 6px;
+      height: 14px;
+      position: absolute;
+      top: 6px;
+      left: calc(50% - 3px);
+      border-radius: 4px;
+      background: var(--blue);
+    }
+
+    .scroll-icon {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .scroll-arrows {
+      font-size: 24px;
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    /*game notes*/
+
+    .game-note {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: 5px;
+      background: #efeeea;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .game-credit {
+      margin-top: 25px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    /*mobile layout*/
+
+    @media (max-width: 650px) {
+
+      .page-wrapper {
+        padding-top: 20px;
       }
 
-      var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/game.loader.js";
-      var config = {
-        arguments: [],
-        dataUrl: buildUrl + "/game.data",
-        frameworkUrl: buildUrl + "/game.framework.js",
-        codeUrl: buildUrl + "/game.wasm",
-        streamingAssetsUrl: "StreamingAssets",
-        companyName: "DefaultCompany",
-        productName: "Verdant Orbit (MO)",
-        productVersion: "1.0",
-        showBanner: unityShowBanner,
-        // errorHandler: function(err, url, line) {
-        //    alert("error " + err + " occurred at line " + line);
-        //    // Return 'true' if you handled this error and don't want Unity
-        //    // to process it further, 'false' otherwise.
-        //    return true;
-        // },
-      };
+      .game-heading h1 {
+        font-size: 26px;
+      }
 
-      // By default, Unity keeps WebGL canvas render target size matched with
-      // the DOM size of the canvas element (scaled by window.devicePixelRatio)
-      // Set this to false if you want to decouple this synchronization from
-      // happening inside the engine, and you would instead like to size up
-      // the canvas DOM size and WebGL render target sizes yourself.
-      // config.matchWebGLToCanvasSize = false;
+      .controls-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
 
-      // If you would like all file writes inside Unity Application.persistentDataPath
-      // directory to automatically persist so that the contents are remembered when
-      // the user revisits the site the next time, uncomment the following line:
-      // config.autoSyncPersistentDataPath = true;
-      // This autosyncing is currently not the default behavior to avoid regressing
-      // existing user projects that might rely on the earlier manual
-      // JS_FileSystem_Sync() behavior, but in future Unity version, this will be
-      // expected to change.
+      .controls-section {
+        padding: 18px;
+      }
 
-      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
-        // Mobile device style: fill the whole browser client area with the game canvas:
+      .control-card {
+        padding: 15px 8px;
+      }
 
-        var meta = document.createElement('meta');
-        meta.name = 'viewport';
-        meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
-        document.getElementsByTagName('head')[0].appendChild(meta);
-        document.querySelector("#unity-container").className = "unity-mobile";
-        canvas.className = "unity-mobile";
+    }
 
-        // To lower canvas resolution on mobile devices to gain some
-        // performance, uncomment the following line:
-        // config.devicePixelRatio = 1;
+  </style>
 
+</head>
+
+<body>
+
+  <main class="page-wrapper">
+
+    <!--back to portfolio-->
+
+    <a href="../" class="back-link">
+      &larr; Back to portfolio
+    </a>
+
+    <!--game title-->
+
+    <div class="game-heading">
+
+      <h1>Verdant Orbit</h1>
+
+      <p>
+        A small 2D game I made for fun using Unity and C#.
+        All the pixel art, including the characters,
+        enemies, items and environment, was made by me.
+      </p>
+
+    </div>
+
+    <!--unity game-->
+
+    <div id="unity-container" class="unity-desktop">
+
+      <canvas id="unity-canvas"
+              width="960"
+              height="600"
+              tabindex="-1">
+      </canvas>
+
+      <div id="unity-loading-bar">
+
+        <div id="unity-logo"></div>
+
+        <div id="unity-progress-bar-empty">
+
+          <div id="unity-progress-bar-full"></div>
+
+        </div>
+
+      </div>
+
+      <div id="unity-warning"></div>
+
+      <div id="unity-footer">
+
+        <div id="unity-logo-title-footer"></div>
+
+        <div id="unity-fullscreen-button"></div>
+
+        <div id="unity-build-title">
+          Verdant Orbit (MO)
+        </div>
+
+      </div>
+
+    </div>
+
+    <!--game controls-->
+
+    <section class="controls-section">
+
+      <h2>Game Controls</h2>
+
+      <p class="controls-description">
+        Click inside the game to start using the controls.
+      </p>
+
+      <div class="controls-grid">
+
+        <!--movement-->
+
+        <div class="control-card">
+
+          <div class="control-keys">
+
+            <div class="key-row">
+
+              <kbd class="key">W</kbd>
+
+            </div>
+
+            <div class="key-row">
+
+              <kbd class="key">A</kbd>
+              <kbd class="key">S</kbd>
+              <kbd class="key">D</kbd>
+
+            </div>
+
+          </div>
+
+          <h3>Movement</h3>
+
+          <p>Move around the map</p>
+
+        </div>
+
+        <!--dash-->
+
+        <div class="control-card">
+
+          <div class="control-keys">
+
+            <kbd class="key space-key">
+              SPACE
+            </kbd>
+
+          </div>
+
+          <h3>Dash</h3>
+
+          <p>Quickly dodge enemies</p>
+
+        </div>
+
+        <!--attack-->
+
+        <div class="control-card">
+
+          <div class="control-keys">
+
+            <div class="mouse">
+
+              <div class="mouse-left"></div>
+
+              <div class="mouse-divider"></div>
+
+            </div>
+
+          </div>
+
+          <h3>Attack</h3>
+
+          <p>Left mouse click</p>
+
+        </div>
+
+        <!--change weapon-->
+
+        <div class="control-card">
+
+          <div class="control-keys">
+
+            <div class="scroll-icon">
+
+              <div class="mouse">
+
+                <div class="mouse-divider"></div>
+
+                <div class="mouse-wheel"></div>
+
+              </div>
+
+              <span class="scroll-arrows">
+                &#8597;
+              </span>
+
+            </div>
+
+          </div>
+
+          <h3>Switch Weapon</h3>
+
+          <p>Scroll up or down</p>
+
+        </div>
+
+      </div>
+
+      <div class="game-note">
+
+        <strong>Note:</strong>
+
+        This is a personal game prototype I made for fun.
+        It is best played on a computer using a keyboard
+        and mouse. Some features may be unfinished.
+
+      </div>
+
+    </section>
+
+    <!--credits-->
+
+    <footer class="game-credit">
+
+      Developed by Saayer Javed using Unity and C#.
+      <br>
+
+      All original pixel art created by me using Asprite.
+
+    </footer>
+
+  </main>
+
+  <script>
+
+    var canvas = document.querySelector("#unity-canvas");
+
+    //unity warning messages
+
+    function unityShowBanner(msg, type) {
+
+      var warningBanner =
+        document.querySelector("#unity-warning");
+
+      function updateBannerVisibility() {
+
+        warningBanner.style.display =
+          warningBanner.children.length
+            ? "block"
+            : "none";
+
+      }
+
+      var div = document.createElement("div");
+
+      div.innerHTML = msg;
+
+      warningBanner.appendChild(div);
+
+      if (type === "error") {
+
+        div.style = "background: red; padding: 10px;";
 
       } else {
-        // Desktop style: Render the game canvas in a window that can be maximized to fullscreen:
-        canvas.style.width = "960px";
-        canvas.style.height = "600px";
+
+        if (type === "warning") {
+
+          div.style =
+            "background: yellow; padding: 10px;";
+
+        }
+
+        setTimeout(function() {
+
+          warningBanner.removeChild(div);
+
+          updateBannerVisibility();
+
+        }, 5000);
+
       }
 
-      document.querySelector("#unity-loading-bar").style.display = "block";
+      updateBannerVisibility();
 
-      var script = document.createElement("script");
-      script.src = loaderUrl;
-      script.onload = () => {
-        createUnityInstance(canvas, config, (progress) => {
-          document.querySelector("#unity-progress-bar-full").style.width = 100 * progress + "%";
-              }).then((unityInstance) => {
-                document.querySelector("#unity-loading-bar").style.display = "none";
-                document.querySelector("#unity-fullscreen-button").onclick = () => {
-                  unityInstance.SetFullscreen(1);
-                };
+    }
 
-              }).catch((message) => {
-                alert(message);
-              });
-            };
+    //unity build configuration
 
-      document.body.appendChild(script);
+    var buildUrl = "Build";
 
-    </script>
-  </body>
+    var loaderUrl = buildUrl + "/game.loader.js";
+
+    var config = {
+
+      arguments: [],
+
+      dataUrl:
+        buildUrl + "/game.data",
+
+      frameworkUrl:
+        buildUrl + "/game.framework.js",
+
+      codeUrl:
+        buildUrl + "/game.wasm",
+
+      streamingAssetsUrl:
+        "StreamingAssets",
+
+      companyName:
+        "DefaultCompany",
+
+      productName:
+        "Verdant Orbit (MO)",
+
+      productVersion:
+        "1.0",
+
+      showBanner:
+        unityShowBanner
+
+    };
+
+    //mobile detection
+
+    if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+
+      document.querySelector(
+        "#unity-container"
+      ).className = "unity-mobile";
+
+      canvas.className = "unity-mobile";
+
+    } else {
+
+      canvas.style.width = "960px";
+
+      canvas.style.height = "600px";
+
+    }
+
+    //focus game when clicked
+
+    canvas.addEventListener("pointerdown", function() {
+
+      canvas.focus();
+
+    });
+
+    //prevent page scrolling when switching weapons
+
+    canvas.addEventListener("wheel", function(event) {
+
+      event.preventDefault();
+
+    }, { passive: false });
+
+    //prevent spacebar scrolling during gameplay
+
+    canvas.addEventListener("keydown", function(event) {
+
+      if (event.code === "Space") {
+
+        event.preventDefault();
+
+      }
+
+    });
+
+    //show loading bar
+
+    document.querySelector(
+      "#unity-loading-bar"
+    ).style.display = "block";
+
+    //load unity game
+
+    var script = document.createElement("script");
+
+    script.src = loaderUrl;
+
+    script.onload = () => {
+
+      createUnityInstance(
+
+        canvas,
+
+        config,
+
+        (progress) => {
+
+          document.querySelector(
+            "#unity-progress-bar-full"
+          ).style.width = 100 * progress + "%";
+
+        }
+
+      ).then((unityInstance) => {
+
+        document.querySelector(
+          "#unity-loading-bar"
+        ).style.display = "none";
+
+        document.querySelector(
+          "#unity-fullscreen-button"
+        ).onclick = () => {
+
+          unityInstance.SetFullscreen(1);
+
+        };
+
+      }).catch((message) => {
+
+        alert(message);
+
+      });
+
+    };
+
+    document.body.appendChild(script);
+
+  </script>
+
+</body>
+
 </html>
