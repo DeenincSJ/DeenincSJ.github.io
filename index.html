@@ -316,13 +316,6 @@
       transform: scale(1.035);
     }
 
-    .diagram-cover {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-
     .kinematics-photo {
       background: #e7e8e7;
     }
@@ -336,14 +329,6 @@
       font-weight: 600;
       color: #455d66 !important;
       margin-top: -2px !important;
-    }
-
-    .diagram-label {
-      position: absolute;
-      bottom: 17px;
-      left: 22px;
-      color: #6a797f;
-      font-size: 12px;
     }
 
     /*computer vision gallery*/
@@ -406,24 +391,6 @@
 
     .vision-switcher button:hover:not([aria-pressed="true"]) {
       background: rgba(255, 255, 255, .15);
-    }
-
-    /*elevator controller*/
-
-    .code-cover {
-      background: #e9e9e7;
-    }
-
-    .code-cover pre {
-      color: #56636a;
-      font-size: 19px;
-      line-height: 1.5;
-      font-family: ui-monospace, Consolas, monospace;
-    }
-
-    .code-cover pre span {
-      color: #858f91;
-      font-size: 15px;
     }
 
     /*project cards*/
@@ -778,7 +745,7 @@
           I'm an engineering student at QUT in Brisbane.
           I've worked on robots, PCBs, motor control,
           computer vision and software projects.
-          I lowkey wanna become like Iron Man :)
+          Iron man's my goat.
         </p>
 
         <p class="lead">
@@ -1501,93 +1468,7 @@
 
           </article>
 
-          <!--project 6: elevator control system-->
-
-          <article class="project">
-
-            <div class="project-media diagram-cover code-cover"
-                 role="img"
-                 aria-label="Example elevator controller state transition">
-
-              <pre><span>//controller states</span>
-IDLE  →  MOVING
-           ↓
-       DOORS_OPEN
-           ↓
-         IDLE</pre>
-
-            </div>
-
-            <div class="project-body">
-
-              <p class="meta">
-                2026 · Systems programming assignment
-              </p>
-
-              <h3>Elevator Control System</h3>
-
-              <p>
-                I built a multi-process elevator control
-                system in C. The main challenge was
-                getting separate programs to communicate
-                reliably while handling elevator requests,
-                changing states and monitoring safety
-                conditions.
-              </p>
-
-              <p class="tools">
-                C · Linux · Concurrency · Shared memory ·
-                Automated testing
-              </p>
-
-              <details>
-
-                <summary>What I worked on</summary>
-
-                <ul>
-
-                  <li>
-                    I implemented and debugged separate
-                    programs for elevator cars, the main
-                    controller, external call requests,
-                    internal controls and safety monitoring.
-                  </li>
-
-                  <li>
-                    I used shared memory and synchronisation
-                    techniques to allow different processes
-                    to communicate and access elevator
-                    information safely.
-                  </li>
-
-                  <li>
-                    I worked with elevator state transitions,
-                    including movement, stopping, opening
-                    doors and closing doors.
-                  </li>
-
-                  <li>
-                    I implemented safety-related behaviour
-                    including emergency stops, overload
-                    detection, door obstructions and
-                    heartbeat monitoring.
-                  </li>
-
-                  <li>
-                    I used automated test suites in a
-                    Linux environment to identify and fix
-                    issues across the separate components.
-                  </li>
-
-                </ul>
-
-              </details>
-
-            </div>
-
-          </article>
-
-          <!--project 7: unity pixel art game-->
+          <!--project 6: unity pixel art game-->
 
           <article class="project">
 
