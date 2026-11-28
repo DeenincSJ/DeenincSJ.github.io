@@ -199,6 +199,7 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      min-width: 0;
     }
 
     .project-media {
@@ -315,6 +316,8 @@
     .halalau-screenshot:hover img {
       transform: scale(1.035);
     }
+
+    /*robot kinematics*/
 
     .kinematics-photo {
       background: #e7e8e7;
@@ -498,6 +501,216 @@
       color: #656d74 !important;
     }
 
+    /*unity game preview*/
+
+    .game-project .game-preview {
+      position: relative;
+      height: 265px;
+      overflow: hidden;
+      background: #17271c;
+      background-image:
+        radial-gradient(
+          ellipse at 50% 25%,
+          #3c6345 0%,
+          #17271c 75%
+        );
+    }
+
+    .game-preview-link {
+      display: flex;
+      position: absolute;
+      inset: 0;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      color: white;
+      padding: 20px;
+      transition: background .18s ease;
+    }
+
+    .game-preview-link:hover {
+      background: rgba(255, 255, 255, .05);
+      text-decoration: none;
+    }
+
+    .game-preview-title {
+      color: #f3f6ed;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .game-preview-subtitle {
+      color: #bacbb6;
+      font-size: 13px;
+      letter-spacing: .04em;
+      text-align: center;
+    }
+
+    .game-preview-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 12px 22px;
+      border-radius: 6px;
+      color: #1e3423;
+      background: #eef4e9;
+      font-size: 14px;
+      font-weight: 650;
+      box-shadow: 0 3px 18px rgba(0, 0, 0, .18);
+      transition: background .18s ease;
+    }
+
+    .game-preview-link:hover .game-preview-button {
+      background: #fff;
+    }
+
+    .game-preview-icon {
+      width: 46px;
+      height: 46px;
+      margin-bottom: 3px;
+      color: #e2ebdc;
+    }
+
+    .game-launch {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--blue);
+      color: white;
+      border-radius: 6px;
+      padding: 11px 18px;
+      font-size: 14px;
+      font-weight: 650;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .game-launch:hover {
+      background: #1c4264;
+      text-decoration: none;
+    }
+
+    .game-actions {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin: 12px 0 16px;
+    }
+
+    .game-actions a:not(.game-launch) {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .game-controls {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin: 0 0 14px;
+    }
+
+    .game-controls div {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      background: var(--page);
+      border-radius: 5px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .game-controls kbd {
+      display: block;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.5;
+      font-weight: 650;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    /*full width game player*/
+
+    .game-embed {
+      grid-column: 1 / -1;
+      background: white;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      scroll-margin-top: 20px;
+    }
+
+    .game-embed-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 0 0 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .game-embed-header h3 {
+      font-size: 20px;
+      margin: 0;
+      font-weight: 650;
+    }
+
+    .game-embed-header p {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 2px 0 0;
+    }
+
+    .game-player-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .game-player-actions a {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .game-player-actions button {
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--blue);
+      background: var(--page);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 7px 12px;
+      cursor: pointer;
+    }
+
+    .game-player-actions button:hover {
+      background: #efeeea;
+    }
+
+    .game-embed iframe {
+      display: block;
+      width: 100%;
+      height: 1100px;
+      border: 0;
+      border-radius: 4px;
+      background: var(--page);
+    }
+
+    #game-frame-slot {
+      margin-top: 15px;
+      overflow: hidden;
+    }
+
     /*about section*/
 
     .about-cols {
@@ -625,6 +838,14 @@
       .contact-links {
         margin-top: 17px;
       }
+
+      .game-embed {
+        padding: 12px;
+      }
+
+      .game-embed iframe {
+        height: 1000px;
+      }
     }
 
     /*mobile layout*/
@@ -694,6 +915,22 @@
 
       .project-body {
         padding: 19px 20px 21px;
+      }
+
+      .game-project .game-preview {
+        height: 225px;
+      }
+
+      .game-preview-title {
+        font-size: 26px;
+      }
+
+      .game-embed iframe {
+        height: 950px;
+      }
+
+      .game-player-actions {
+        flex-wrap: wrap;
       }
     }
 
@@ -975,8 +1212,8 @@
 
                   <li>
                     I used two 100:1 N20 geared motors,
-                    rubber tracks and custom carbon-fibre-
-                    reinforced 3D-printed sprockets.
+                    rubber tracks and custom carbon-fibre-reinforced
+                    3D-printed sprockets.
                   </li>
 
                   <li>
@@ -1449,8 +1686,8 @@
 
                   <li>
                     I connected the detection results to
-                    robot movement commands and pick-and-
-                    place sequences.
+                    robot movement commands and pick-and-place
+                    sequences.
                   </li>
 
                   <li>
@@ -1470,19 +1707,44 @@
 
           <!--project 6: unity pixel art game-->
 
-          <article class="project">
+          <article class="project game-project">
 
-            <div class="project-media single-photo">
+            <div class="project-media game-preview">
 
-              <a class="media-img"
-                 href="images/unity-game.png"
-                 target="_blank"
-                 rel="noopener noreferrer"
-                 aria-label="View full screenshot of my pixel art game">
+              <a class="game-preview-link"
+                 href="game/index.html"
+                 data-play-game
+                 aria-label="Play Verdant Orbit on this page">
 
-                <img src="images/unity-game.png"
-                     alt="My original top-down 2D pixel art game developed in Unity"
-                     loading="lazy">
+                <svg class="game-preview-icon"
+                     viewBox="0 0 48 48"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2.5"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                  <path d="M13 13H35C40 13 42 17 43 22L45 31C46 37 41 40 37 36L31 30H17L11 36C7 40 2 37 3 31L5 22C6 17 8 13 13 13Z"/>
+
+                  <path d="M14 18V28M9 23H19"/>
+
+                  <circle cx="34" cy="20" r="1.5"/>
+                  <circle cx="39" cy="25" r="1.5"/>
+
+                </svg>
+
+                <span class="game-preview-title">
+                  Verdant Orbit
+                </span>
+
+                <span class="game-preview-subtitle">
+                  Original 2D pixel art game
+                </span>
+
+                <span class="game-preview-button">
+                  ▶ Play Verdant Orbit
+                </span>
 
               </a>
 
@@ -1514,6 +1776,51 @@
               <p class="tools">
                 Unity · C# · Original pixel art ·
                 Game development · UI
+              </p>
+
+              <div class="game-actions">
+
+                <a class="game-launch"
+                   href="game/index.html"
+                   data-play-game>
+                  ▶ Play game
+                </a>
+
+                <a href="game/index.html"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                  Open in new tab &nearr;
+                </a>
+
+              </div>
+
+              <div class="game-controls"
+                   aria-label="Game controls">
+
+                <div>
+                  <kbd>W A S D</kbd>
+                  Movement
+                </div>
+
+                <div>
+                  <kbd>Space</kbd>
+                  Dash
+                </div>
+
+                <div>
+                  <kbd>Left click</kbd>
+                  Attack
+                </div>
+
+                <div>
+                  <kbd>Scroll wheel</kbd>
+                  Switch weapons
+                </div>
+
+              </div>
+
+              <p>
+                Best played with a keyboard and mouse.
               </p>
 
               <details>
@@ -1567,6 +1874,45 @@
             </div>
 
           </article>
+
+          <!--full width playable game-->
+
+          <section class="game-embed"
+                   id="game-player"
+                   aria-label="Verdant Orbit game player"
+                   hidden>
+
+            <div class="game-embed-header">
+
+              <div>
+
+                <h3>Verdant Orbit</h3>
+
+                <p>
+                  Click inside the game to start playing.
+                </p>
+
+              </div>
+
+              <div class="game-player-actions">
+
+                <a href="game/index.html"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                  Open in new tab &nearr;
+                </a>
+
+                <button type="button" id="close-game">
+                  Close game
+                </button>
+
+              </div>
+
+            </div>
+
+            <div id="game-frame-slot"></div>
+
+          </section>
 
         </div>
 
@@ -1814,6 +2160,181 @@
         });
 
       });
+
+    });
+
+    //unity game player
+
+    const gamePlayer =
+      document.getElementById("game-player");
+
+    const gameSlot =
+      document.getElementById("game-frame-slot");
+
+    const closeGameButton =
+      document.getElementById("close-game");
+
+    let lastPlayLink = null;
+
+    let gameResizeObserver = null;
+
+    //resize iframe to match the game page
+
+    function resizeGameFrame(frame) {
+
+      try {
+
+        const gameDocument = frame.contentDocument;
+
+        if (!gameDocument) {
+          return;
+        }
+
+        const wrapper =
+          gameDocument.querySelector(".page-wrapper");
+
+        if (!wrapper) {
+          return;
+        }
+
+        const height =
+          Math.ceil(wrapper.getBoundingClientRect().height);
+
+        if (height > 0) {
+
+          frame.style.height = (height + 12) + "px";
+
+        }
+
+      } catch (error) {
+
+        //keep default height if automatic resizing fails
+
+      }
+
+    }
+
+    //load game only when play is clicked
+
+    document.querySelectorAll("[data-play-game]").forEach(link => {
+
+      link.addEventListener("click", event => {
+
+        if (
+          event.ctrlKey ||
+          event.metaKey ||
+          event.shiftKey ||
+          event.altKey
+        ) {
+          return;
+        }
+
+        event.preventDefault();
+
+        lastPlayLink = link;
+
+        gamePlayer.hidden = false;
+
+        if (!gameSlot.querySelector("iframe")) {
+
+          const frame = document.createElement("iframe");
+
+          frame.src = link.href;
+
+          frame.title = "Play Verdant Orbit";
+
+          frame.allow = "fullscreen; autoplay";
+
+          frame.allowFullscreen = true;
+
+          frame.addEventListener("load", () => {
+
+            resizeGameFrame(frame);
+
+            try {
+
+              const wrapper =
+                frame.contentDocument.querySelector(".page-wrapper");
+
+              if (wrapper && typeof ResizeObserver !== "undefined") {
+
+                if (gameResizeObserver) {
+
+                  gameResizeObserver.disconnect();
+
+                }
+
+                gameResizeObserver = new ResizeObserver(() => {
+
+                  resizeGameFrame(frame);
+
+                });
+
+                gameResizeObserver.observe(wrapper);
+
+              }
+
+            } catch (error) {
+
+              //game remains playable with default iframe height
+
+            }
+
+          });
+
+          gameSlot.appendChild(frame);
+
+        }
+
+        gamePlayer.scrollIntoView({
+
+          block: "start",
+
+          behavior: window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+          ).matches ? "auto" : "smooth"
+
+        });
+
+      });
+
+    });
+
+    //close game and unload unity
+
+    closeGameButton.addEventListener("click", () => {
+
+      if (gameResizeObserver) {
+
+        gameResizeObserver.disconnect();
+
+        gameResizeObserver = null;
+
+      }
+
+      gameSlot.replaceChildren();
+
+      gamePlayer.hidden = true;
+
+      if (lastPlayLink) {
+
+        lastPlayLink.focus();
+
+      }
+
+    });
+
+    //resize game when browser width changes
+
+    window.addEventListener("resize", () => {
+
+      const frame = gameSlot.querySelector("iframe");
+
+      if (frame) {
+
+        resizeGameFrame(frame);
+
+      }
 
     });
 
