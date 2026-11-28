@@ -1,61 +1,275 @@
-
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en-AU">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf9f6">
   <meta name="description" content="Projects and experience of Saayer Javed, a mechatronics engineering student at QUT.">
-  <title>Saayer Javed — Engineering Projects</title>
-  <style>
-    :root { --page: #faf9f6; --white: #fff; --ink: #242527; --muted: #61676d; --line: #e4e4df; --blue: #285781; }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
-    a { color: var(--blue); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    button, a { -webkit-tap-highlight-color: transparent; }
-    :focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
-    .wrap { width: min(100% - 46px, 1000px); margin: 0 auto; }
-    header { background: var(--page); border-bottom: 1px solid var(--line); }
-    .header-inner { min-height: 76px; display: flex; justify-content: space-between; align-items: center; gap: 22px; }
-    .site-name { font-weight: 700; font-size: 17px; letter-spacing: -.025em; color: var(--ink); }
-    .site-name:hover { text-decoration: none; }
-    nav { display: flex; align-items: center; gap: clamp(13px, 3vw, 30px); flex-wrap: wrap; }
-    nav a { font-size: 14px; color: #50565c; }
-    nav a:hover { color: var(--ink); }
-    .intro { padding: 91px 0 87px; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .7fr); align-items: center; gap: 90px; }
-    .hello { margin: 0 0 13px; font-size: 16px; color: var(--blue); font-weight: 600; }
-    h1 { margin: 0 0 24px; font-size: clamp(36px, 4.8vw, 58px); font-weight: 650; letter-spacing: -.055em; line-height: 1.14; max-width: 660px; }
-    .lead { max-width: 610px; margin: 0 0 15px; font-size: 17px; line-height: 1.8; color: #50575d; }
-    .text-link { font-size: 15px; font-weight: 600; display: inline-block; margin: 8px 22px 0 0; }
-    .aside { background: #f0efeb; border-radius: 6px; padding: 25px 28px; }
-    .aside h2 { margin: 0 0 16px; font-size: 14px; }
-    .aside dl { margin: 0; }
-    .aside dt { color: #6a6c6d; font-size: 12px; margin: 13px 0 0; }
-    .aside dd { margin: 1px 0 0; font-size: 14px; font-weight: 600; line-height: 1.5; }
-    .section { padding: 75px 0 81px; border-top: 1px solid var(--line); }
-    .section-head { margin-bottom: 31px; }
-    .section-head h2 { margin: 0 0 8px; font-weight: 650; font-size: 31px; line-height: 1.25; letter-spacing: -.04em; }
-    .section-head p { margin: 0; color: var(--muted); font-size: 15px; }
-    .projects { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 23px; }
-    .project { background: var(--white); border: 1px solid #e4e4df; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; }
-    .project-media { height: 265px; background: #efeeea; overflow: hidden; }
-    .single-photo, .photo-pair { display: grid; gap: 5px; }
-    .single-photo { grid-template-columns: 1fr; }
-    .photo-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .media-img { display: block; overflow: hidden; min-width: 0; height: 100%; background: #edece8; }
-    .media-img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .18s ease; }
-    .media-img:hover img { transform: scale(1.018); }
-    .single-photo img { object-fit: contain; }
-    .robot-gallery img { object-fit: cover; object-position: 50% 50%; }
-    .robot-gallery .media-img:last-child img { object-position: 50% 48%; }
-    .phone-gallery { background: #e9e9e5; padding: 9px 22px; gap: 18px; }
-    .phone-gallery .media-img { background: transparent; }
-    .phone-gallery img { object-fit: contain; }
 
-    /* Compact HalalAU gallery: the playable demo stays central and prominent,
-       with the two screenshots as smaller supporting images on either side. */
+  <title>Saayer Javed - Engineering Projects</title>
+
+  <style>
+    :root {
+      --page: #faf9f6;
+      --white: #fff;
+      --ink: #242527;
+      --muted: #61676d;
+      --line: #e4e4df;
+      --blue: #285781;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 4px;
+    }
+
+    .wrap {
+      width: min(100% - 46px, 1000px);
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--page);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      min-height: 76px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .site-name {
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -.025em;
+      color: var(--ink);
+    }
+
+    .site-name:hover {
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(13px, 3vw, 30px);
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-size: 14px;
+      color: #50565c;
+    }
+
+    nav a:hover {
+      color: var(--ink);
+    }
+
+    .intro {
+      padding: 91px 0 87px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(220px, .7fr);
+      align-items: center;
+      gap: 90px;
+    }
+
+    .hello {
+      margin: 0 0 13px;
+      font-size: 16px;
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    h1 {
+      margin: 0 0 24px;
+      font-size: clamp(36px, 4.8vw, 58px);
+      font-weight: 650;
+      letter-spacing: -.055em;
+      line-height: 1.14;
+      max-width: 660px;
+    }
+
+    .lead {
+      max-width: 610px;
+      margin: 0 0 15px;
+      font-size: 17px;
+      line-height: 1.8;
+      color: #50575d;
+    }
+
+    .text-link {
+      font-size: 15px;
+      font-weight: 600;
+      display: inline-block;
+      margin: 8px 22px 0 0;
+    }
+
+    .aside {
+      background: #f0efeb;
+      border-radius: 6px;
+      padding: 25px 28px;
+    }
+
+    .aside h2 {
+      margin: 0 0 16px;
+      font-size: 14px;
+    }
+
+    .aside dl {
+      margin: 0;
+    }
+
+    .aside dt {
+      color: #6a6c6d;
+      font-size: 12px;
+      margin: 13px 0 0;
+    }
+
+    .aside dd {
+      margin: 1px 0 0;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .section {
+      padding: 75px 0 81px;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-head {
+      margin-bottom: 31px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 8px;
+      font-weight: 650;
+      font-size: 31px;
+      line-height: 1.25;
+      letter-spacing: -.04em;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 23px;
+    }
+
+    .project {
+      background: var(--white);
+      border: 1px solid #e4e4df;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-media {
+      height: 265px;
+      background: #efeeea;
+      overflow: hidden;
+    }
+
+    .single-photo,
+    .photo-pair {
+      display: grid;
+      gap: 5px;
+    }
+
+    .single-photo {
+      grid-template-columns: 1fr;
+    }
+
+    .photo-pair {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .media-img {
+      display: block;
+      overflow: hidden;
+      min-width: 0;
+      height: 100%;
+      background: #edece8;
+    }
+
+    .media-img img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .18s ease;
+    }
+
+    .media-img:hover img {
+      transform: scale(1.018);
+    }
+
+    .single-photo img {
+      object-fit: contain;
+    }
+
+    .robot-gallery img {
+      object-fit: cover;
+      object-position: 50% 50%;
+    }
+
+    .robot-gallery .media-img:last-child img {
+      object-position: 50% 48%;
+    }
+
+    .phone-gallery {
+      background: #e9e9e5;
+      padding: 9px 22px;
+      gap: 18px;
+    }
+
+    .phone-gallery .media-img {
+      background: transparent;
+    }
+
+    .phone-gallery img {
+      object-fit: contain;
+    }
+
+    /*halalau gallery*/
+
     .halalau-media {
       height: 265px;
       padding: 14px 24px;
@@ -66,6 +280,7 @@
       gap: 15px;
       background: #e9e9e5;
     }
+
     .halalau-video {
       display: block;
       height: 235px;
@@ -77,6 +292,7 @@
       border-radius: 8px;
       box-shadow: 0 3px 12px rgba(18, 32, 26, .15);
     }
+
     .halalau-screenshot {
       display: block;
       width: min(100%, 90px);
@@ -87,6 +303,7 @@
       border-radius: 5px;
       box-shadow: 0 1px 5px rgba(18, 32, 26, .06);
     }
+
     .halalau-screenshot img {
       display: block;
       width: 100%;
@@ -94,19 +311,66 @@
       object-fit: contain;
       transition: transform .18s ease;
     }
-    .halalau-screenshot:hover img { transform: scale(1.035); }
 
-    .diagram-cover { display: flex; align-items: center; justify-content: center; position: relative; }
-    .kinematics-photo { background: #e7e8e7; }
-    .kinematics-photo img { object-fit: cover; object-position: 50% 64%; }
-    .competition-note { font-weight: 600; color: #455d66 !important; margin-top: -2px !important; }
-    .diagram-label { position: absolute; bottom: 17px; left: 22px; color: #6a797f; font-size: 12px; }
+    .halalau-screenshot:hover img {
+      transform: scale(1.035);
+    }
 
-    /* Two real computer-vision screenshots. Keep the project card the same height. */
-    .vision-gallery { position: relative; background: #151a1d; }
-    .vision-slide { display: block; position: absolute; inset: 0; overflow: hidden; }
-    .vision-slide[hidden] { display: none; }
-    .vision-slide img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .diagram-cover {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .kinematics-photo {
+      background: #e7e8e7;
+    }
+
+    .kinematics-photo img {
+      object-fit: cover;
+      object-position: 50% 64%;
+    }
+
+    .competition-note {
+      font-weight: 600;
+      color: #455d66 !important;
+      margin-top: -2px !important;
+    }
+
+    .diagram-label {
+      position: absolute;
+      bottom: 17px;
+      left: 22px;
+      color: #6a797f;
+      font-size: 12px;
+    }
+
+    /*computer vision gallery*/
+
+    .vision-gallery {
+      position: relative;
+      background: #151a1d;
+    }
+
+    .vision-slide {
+      display: block;
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .vision-slide[hidden] {
+      display: none;
+    }
+
+    .vision-slide img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
     .vision-switcher {
       position: absolute;
       bottom: 10px;
@@ -120,323 +384,1559 @@
       border-radius: 7px;
       box-shadow: 0 2px 10px rgba(0, 0, 0, .15);
     }
+
     .vision-switcher button {
       border: 0;
       border-radius: 4px;
       padding: 7px 10px;
       background: transparent;
       color: #eef1f2;
-      font-family: inherit; font-size: 12px; font-weight: 600; line-height: 1.2;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.2;
       white-space: nowrap;
       cursor: pointer;
     }
-    .vision-switcher button[aria-pressed="true"] { background: #fff; color: #202c33; }
-    .vision-switcher button:hover:not([aria-pressed="true"]) { background: rgba(255, 255, 255, .15); }
 
-    .code-cover { background: #e9e9e7; }
-    .code-cover pre { color: #56636a; font-size: 19px; line-height: 1.5; font-family: ui-monospace, Consolas, monospace; }
-    .code-cover pre span { color: #858f91; font-size: 15px; }
-    .project-body { padding: 23px 26px 24px; flex: 1; display: flex; flex-direction: column; }
-    .meta { color: #687078; font-size: 12px; margin: 0 0 7px; }
-    .project h3 { margin: 0 0 9px; font-size: 20px; font-weight: 650; letter-spacing: -.02em; }
-    .project p { color: #545b61; margin: 0 0 12px; font-size: 14px; line-height: 1.72; }
-    .tools { margin-top: auto !important; font-size: 13px !important; color: #767c80 !important; }
-    details { border-top: 1px solid #ededeb; margin-top: 4px; padding-top: 15px; }
-    summary { color: var(--blue); font-size: 14px; font-weight: 600; cursor: pointer; width: fit-content; }
-    summary:hover { text-decoration: underline; }
-    details ul { margin: 12px 0 8px; padding-left: 18px; }
-    details li { margin: 0 0 9px; font-size: 14px; line-height: 1.6; color: #4e575d; }
-    .assembly-video { margin-top: 14px; padding-top: 17px; }
-    .assembly-video summary { display: inline-flex; align-items: center; gap: 9px; }
-    .assembly-video summary::marker { color: var(--blue); }
-    .assembly-video figure { margin: 17px 0 0; }
-    .assembly-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #e7e8e6; border-radius: 5px; }
-    .assembly-video figcaption { color: #697178; font-size: 12px; line-height: 1.6; margin-top: 9px; }
-    .note { margin: 11px 0 0 !important; color: #656d74 !important; }
-    .about-cols { display: grid; grid-template-columns: 1.15fr 1fr; gap: 90px; }
-    .about-cols p { margin: 0 0 15px; color: #51585e; font-size: 15px; line-height: 1.8; }
-    .about-cols h3 { font-weight: 650; font-size: 17px; margin: 0 0 15px; }
-    .skills { margin: 0; padding: 0; list-style: none; }
-    .skills li { font-size: 14px; color: #50565c; margin-bottom: 11px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
-    .skills b { display: block; font-size: 13px; margin-bottom: 3px; color: #30343a; }
-    .contact { margin: 0 0 40px; padding: 0; }
-    .contact .box { border-top: 1px solid var(--line); padding: 49px 0 35px; display: flex; justify-content: space-between; gap: 30px; align-items: center; }
-    .contact h2 { margin: 0 0 5px; font-size: 24px; letter-spacing: -.035em; font-weight: 650; }
-    .contact p { margin: 0; font-size: 14px; color: #666c70; }
-    .contact-links { display: flex; flex-wrap: wrap; gap: 20px; }
-    .contact-links a { font-size: 14px; font-weight: 600; }
-    .setup-note { font-size: 12px !important; font-style: italic; }
-    footer { border-top: 1px solid var(--line); padding: 20px 0 28px; font-size: 12px; color: #83888b; }
-    [hidden] { display: none !important; }
-    @media(max-width: 760px) {
-      .intro { grid-template-columns: 1fr; gap: 28px; padding: 65px 0; }
-      .aside { max-width: 100%; }
-      .about-cols { grid-template-columns: 1fr; gap: 30px; }
-      .section { padding: 57px 0; }
-      .contact .box { display: block; }
-      .contact-links { margin-top: 17px; }
+    .vision-switcher button[aria-pressed="true"] {
+      background: #fff;
+      color: #202c33;
     }
-    @media(max-width: 560px) {
-      .wrap { width: min(100% - 36px, 1000px); }
-      .header-inner { min-height: 67px; }
-      .site-name { font-size: 15px; }
-      nav { gap: 13px; }
-      nav a { font-size: 12px; }
-      .projects { grid-template-columns: 1fr; gap: 19px; }
-      .project-media { height: 225px; }
-      .halalau-media { height: 225px; padding: 12px; gap: 10px; }
-      .halalau-video { height: 201px; }
-      .halalau-screenshot { width: min(100%, 76px); height: 132px; }
-      .phone-gallery { padding: 9px 18px; gap: 11px; }
-      .vision-switcher button { font-size: 11px; padding: 6px 8px; }
-      h1 { font-size: 39px; }
-      .lead { font-size: 16px; }
-      .project-body { padding: 19px 20px 21px; }
+
+    .vision-switcher button:hover:not([aria-pressed="true"]) {
+      background: rgba(255, 255, 255, .15);
     }
-    @media(prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    /*elevator controller*/
+
+    .code-cover {
+      background: #e9e9e7;
+    }
+
+    .code-cover pre {
+      color: #56636a;
+      font-size: 19px;
+      line-height: 1.5;
+      font-family: ui-monospace, Consolas, monospace;
+    }
+
+    .code-cover pre span {
+      color: #858f91;
+      font-size: 15px;
+    }
+
+    /*project cards*/
+
+    .project-body {
+      padding: 23px 26px 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .meta {
+      color: #687078;
+      font-size: 12px;
+      margin: 0 0 7px;
+    }
+
+    .project h3 {
+      margin: 0 0 9px;
+      font-size: 20px;
+      font-weight: 650;
+      letter-spacing: -.02em;
+    }
+
+    .project p {
+      color: #545b61;
+      margin: 0 0 12px;
+      font-size: 14px;
+      line-height: 1.72;
+    }
+
+    .tools {
+      margin-top: auto !important;
+      font-size: 13px !important;
+      color: #767c80 !important;
+    }
+
+    details {
+      border-top: 1px solid #ededeb;
+      margin-top: 4px;
+      padding-top: 15px;
+    }
+
+    summary {
+      color: var(--blue);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      width: fit-content;
+    }
+
+    summary:hover {
+      text-decoration: underline;
+    }
+
+    details ul {
+      margin: 12px 0 8px;
+      padding-left: 18px;
+    }
+
+    details li {
+      margin: 0 0 9px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #4e575d;
+    }
+
+    .assembly-video {
+      margin-top: 14px;
+      padding-top: 17px;
+    }
+
+    .assembly-video summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .assembly-video summary::marker {
+      color: var(--blue);
+    }
+
+    .assembly-video figure {
+      margin: 17px 0 0;
+    }
+
+    .assembly-video video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      background: #e7e8e6;
+      border-radius: 5px;
+    }
+
+    .assembly-video figcaption {
+      color: #697178;
+      font-size: 12px;
+      line-height: 1.6;
+      margin-top: 9px;
+    }
+
+    .note {
+      margin: 11px 0 0 !important;
+      color: #656d74 !important;
+    }
+
+    /*about section*/
+
+    .about-cols {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 90px;
+    }
+
+    .about-cols p {
+      margin: 0 0 15px;
+      color: #51585e;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .about-cols h3 {
+      font-weight: 650;
+      font-size: 17px;
+      margin: 0 0 15px;
+    }
+
+    .skills {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .skills li {
+      font-size: 14px;
+      color: #50565c;
+      margin-bottom: 11px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .skills b {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 3px;
+      color: #30343a;
+    }
+
+    /*contact section*/
+
+    .contact {
+      margin: 0 0 40px;
+      padding: 0;
+    }
+
+    .contact .box {
+      border-top: 1px solid var(--line);
+      padding: 49px 0 35px;
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .contact h2 {
+      margin: 0 0 5px;
+      font-size: 24px;
+      letter-spacing: -.035em;
+      font-weight: 650;
+    }
+
+    .contact p {
+      margin: 0;
+      font-size: 14px;
+      color: #666c70;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .contact-links a {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .setup-note {
+      font-size: 12px !important;
+      font-style: italic;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 20px 0 28px;
+      font-size: 12px;
+      color: #83888b;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    /*tablet layout*/
+
+    @media (max-width: 760px) {
+      .intro {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 65px 0;
+      }
+
+      .aside {
+        max-width: 100%;
+      }
+
+      .about-cols {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .section {
+        padding: 57px 0;
+      }
+
+      .contact .box {
+        display: block;
+      }
+
+      .contact-links {
+        margin-top: 17px;
+      }
+    }
+
+    /*mobile layout*/
+
+    @media (max-width: 560px) {
+      .wrap {
+        width: min(100% - 36px, 1000px);
+      }
+
+      .header-inner {
+        min-height: 67px;
+      }
+
+      .site-name {
+        font-size: 15px;
+      }
+
+      nav {
+        gap: 13px;
+      }
+
+      nav a {
+        font-size: 12px;
+      }
+
+      .projects {
+        grid-template-columns: 1fr;
+        gap: 19px;
+      }
+
+      .project-media {
+        height: 225px;
+      }
+
+      .halalau-media {
+        height: 225px;
+        padding: 12px;
+        gap: 10px;
+      }
+
+      .halalau-video {
+        height: 201px;
+      }
+
+      .halalau-screenshot {
+        width: min(100%, 76px);
+        height: 132px;
+      }
+
+      .phone-gallery {
+        padding: 9px 18px;
+        gap: 11px;
+      }
+
+      .vision-switcher button {
+        font-size: 11px;
+        padding: 6px 8px;
+      }
+
+      h1 {
+        font-size: 39px;
+      }
+
+      .lead {
+        font-size: 16px;
+      }
+
+      .project-body {
+        padding: 19px 20px 21px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
   </style>
 </head>
+
 <body>
+
+  <!--navigation-->
+
   <header>
     <div class="wrap header-inner">
-      <a href="#top" class="site-name">Saayer Javed</a>
-      <nav aria-label="Site navigation"><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a><a data-url="resume" hidden href="#">Resume</a></nav>
+
+      <a href="#top" class="site-name">
+        Saayer Javed
+      </a>
+
+      <nav aria-label="Site navigation">
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a data-url="resume" hidden href="#">Resume</a>
+      </nav>
+
     </div>
   </header>
+
   <main id="top">
+
+    <!--introduction-->
+
     <section class="wrap intro" aria-labelledby="intro-title">
+
       <div>
+
         <p class="hello">Hi, I'm Saayer.</p>
-        <h1 id="intro-title">I study mechatronics and like building things.</h1>
-        <p class="lead">I'm an engineering student at QUT in Brisbane. I've worked on robots, PCBs, motor control, computer vision and software projects usually learning quite a bit from things not going to plan the first time.</p>
-        <p class="lead">I'm particularly interested in control systems and industrial automation.</p>
-        <a class="text-link" href="#projects">Have a look at my projects &rarr;</a>
-        <a class="text-link" data-url="github" hidden href="#" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+
+        <h1 id="intro-title">
+          I study mechatronics and like building things.
+        </h1>
+
+        <p class="lead">
+          I'm an engineering student at QUT in Brisbane.
+          I've worked on robots, PCBs, motor control,
+          computer vision and software projects.
+          I lowkey wanna become like Iron Man :)
+        </p>
+
+        <p class="lead">
+          I'm particularly interested in control systems
+          and industrial automation.
+        </p>
+
+        <a class="text-link" href="#projects">
+          Have a look at my projects &rarr;
+        </a>
+
+        <a class="text-link"
+           data-url="github"
+           hidden
+           href="#"
+           target="_blank"
+           rel="noopener noreferrer">
+          GitHub &nearr;
+        </a>
+
       </div>
+
       <aside class="aside" aria-label="A little about me">
+
         <h2>Quick info</h2>
+
         <dl>
-          <dt>Studying</dt><dd>Bachelor of Engineering (Honours), Mechatronics</dd>
-          <dt>University</dt><dd>Queensland University of Technology</dd>
-          <dt>Based in</dt><dd>Brisbane, Australia</dd>
-          <dt>Interested in</dt><dd>Controls, automation and robotics</dd>
+          <dt>Studying</dt>
+          <dd>Bachelor of Engineering (Honours), Mechatronics</dd>
+
+          <dt>University</dt>
+          <dd>Queensland University of Technology</dd>
+
+          <dt>Minor</dt>
+          <dd>Robotics</dd>
+
+          <dt>Based in</dt>
+          <dd>Brisbane, Australia</dd>
+
+          <dt>Interested in</dt>
+          <dd>Controls, automation and robotics</dd>
         </dl>
+
       </aside>
+
     </section>
-    <section id="projects" class="section" aria-labelledby="projects-heading">
+
+    <!--projects-->
+
+    <section id="projects"
+             class="section"
+             aria-labelledby="projects-heading">
+
       <div class="wrap">
-        <div class="section-head"><h2 id="projects-heading">Projects</h2><p>Some university projects and things I've been building myself. Click a photo to see it full-size.</p></div>
+
+        <div class="section-head">
+
+          <h2 id="projects-heading">Projects</h2>
+
+          <p>
+            Some university projects and things I've been
+            building myself. Click a photo to see it full-size.
+          </p>
+
+        </div>
+
         <div class="projects">
+
+          <!--project 1: turret and pcb-->
+
           <article class="project">
+
             <div class="project-media single-photo">
-              <a class="media-img" href="images/turret-pcb.jpg" target="_blank" rel="noopener noreferrer" aria-label="View full photo of turret and PCB robot">
-                <img src="images/turret-pcb.jpg" alt="Small wheeled robot prototype with a turret, exposed PCB, LEDs and wiring" loading="lazy">
+
+              <a class="media-img"
+                 href="images/turret-pcb.jpg"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 aria-label="View full photo of turret and PCB robot">
+
+                <img src="images/turret-pcb.jpg"
+                     alt="Small wheeled robot prototype with a turret, exposed PCB, LEDs and wiring"
+                     loading="lazy">
+
               </a>
+
             </div>
+
             <div class="project-body">
-              <p class="meta">2026 · Mechatronics design · Team project</p>
+
+              <p class="meta">
+                2026 · Mechatronics design · Team project
+              </p>
+
               <h3>Turret, LEDs &amp; PCB Integration</h3>
-              <p>A university robot project where I worked on the turret and LED system, as well as the PCB and electronics that helped everything work together.</p>
-              <p class="tools">PCB · Electronics · Turret · Embedded systems</p>
-              <details><summary>What I worked on</summary><ul>
-                <li>Worked on the PCB and associated electronic components and connections.</li>
-                <li>Helped develop and test the turret and LED features as part of the larger robot.</li>
-                <li>Worked on the robot's track logic and navigation as part of our team's subsystem split.</li>
-                <li>Helped bring the separate mechanical, electrical and software parts together for testing.</li>
-              </ul></details>
-            </div>
-          </article>
-          <article class="project">
-            <div class="project-media photo-pair robot-gallery">
-              <a class="media-img" href="images/rescue-robot-side.jpg" target="_blank" rel="noopener noreferrer" aria-label="View side photo of tracked rescue robot">
-                <img src="images/rescue-robot-side.jpg" alt="Side view of tracked rescue robot showing rubber tracks, printed chassis and raised gripper" loading="lazy">
-              </a>
-              <a class="media-img" href="images/rescue-robot-front.jpg" target="_blank" rel="noopener noreferrer" aria-label="View front photo of tracked rescue robot">
-                <img src="images/rescue-robot-front.jpg" alt="Front view of tracked rescue robot showing its gripper and internal electronics" loading="lazy">
-              </a>
-            </div>
-            <div class="project-body">
-              <p class="meta">2026 · Mechatronics design · Team project</p>
-              <h3>Tracked Search &amp; Rescue Robot</h3>
-              <p>I was responsible for the mobility subsystem — designing the chassis and getting a small tracked robot to drive, turn and handle uneven ground.</p>
-              <p class="competition-note">Competition result: Top-three contender, ranked #2 in the end-of-semester robot challenge.</p>
-              <p class="tools">Fusion 360 · 3D printing · N20 motors · Encoders · PI control</p>
-              <details><summary>What I worked on</summary><ul>
-                <li>Designed a compact chassis with motor mounts, enclosed wiring and mounting points for the robot's other components.</li>
-                <li>Used two 100:1 N20 geared motors, rubber tracks and custom carbon-fibre-reinforced printed sprockets.</li>
-                <li>Worked with encoder feedback and PI motor control to improve straight-line movement and turning.</li>
-                <li>Tested the robot on bumps, ramps and turns. It reached 0.187 m/s, with an 8 mm lateral error over 0.8 m in our best recorded straight-line trial.</li>
-              </ul></details>
-              <details class="assembly-video">
-                <summary>▶ Watch the assembly animation (16 sec)</summary>
-                <figure>
-                  <video controls playsinline preload="metadata" poster="images/tracked-robot-assembly-poster.jpg" aria-label="CAD animation showing assembly of the tracked rescue robot">
-                    <source src="videos/tracked-robot-assembly.mp4" type="video/mp4">
-                    Your browser does not support video playback.
-                    <a href="videos/tracked-robot-assembly.mp4">Open the assembly video</a>.
-                  </video>
-                  <figcaption>A short CAD animation showing how the robot's chassis, drive system, electronics and recovery mechanism fit together.</figcaption>
-                </figure>
+
+              <p>
+                For this university robot project, I worked
+                on the turret, LED system and PCB integration.
+                I got to work with both the hardware and
+                programming side of the robot and understand
+                how the different subsystems communicated
+                and worked together.
+              </p>
+
+              <p class="tools">
+                PCB · Electronics · Turret · Embedded systems
+              </p>
+
+              <details>
+
+                <summary>What I worked on</summary>
+
+                <ul>
+
+                  <li>
+                    I worked on the PCB and the electronic
+                    components and connections needed for
+                    the robot's different features.
+                  </li>
+
+                  <li>
+                    I helped develop and test the turret
+                    and LED systems as part of the larger
+                    robot.
+                  </li>
+
+                  <li>
+                    I also worked on the robot's track
+                    logic and navigation as part of our
+                    team's subsystem split.
+                  </li>
+
+                  <li>
+                    I helped integrate the separate
+                    mechanical, electrical and software
+                    components and test whether they worked
+                    together correctly.
+                  </li>
+
+                </ul>
+
               </details>
+
             </div>
+
           </article>
+
+          <!--project 2: search and rescue robot-->
+
           <article class="project">
-            <div class="project-media halalau-media" aria-label="HalalAU app demonstration and screenshots">
-              <a class="halalau-screenshot" href="images/halalau-scanner.jpg" target="_blank" rel="noopener noreferrer" aria-label="View full HalalAU scanner screenshot">
-                <img src="images/halalau-scanner.jpg" alt="HalalAU product scanner screenshot" loading="lazy">
+
+            <div class="project-media photo-pair robot-gallery">
+
+              <a class="media-img"
+                 href="images/rescue-robot-side.jpg"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 aria-label="View side photo of tracked rescue robot">
+
+                <img src="images/rescue-robot-side.jpg"
+                     alt="Side view of tracked rescue robot showing rubber tracks, printed chassis and raised gripper"
+                     loading="lazy">
+
               </a>
-              <video class="halalau-video" controls playsinline preload="metadata" poster="images/halalau-video-poster.jpg" aria-label="14-second demonstration of the HalalAU mobile app">
-                <source src="videos/halalau-demo.mp4" type="video/mp4">
-                Your browser does not support this video. <a href="videos/halalau-demo.mp4">Watch the HalalAU demo</a>.
+
+              <a class="media-img"
+                 href="images/rescue-robot-front.jpg"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 aria-label="View front photo of tracked rescue robot">
+
+                <img src="images/rescue-robot-front.jpg"
+                     alt="Front view of tracked rescue robot showing its gripper and internal electronics"
+                     loading="lazy">
+
+              </a>
+
+            </div>
+
+            <div class="project-body">
+
+              <p class="meta">
+                2026 · Mechatronics design · Team project
+              </p>
+
+              <h3>Tracked Search &amp; Rescue Robot</h3>
+
+              <p>
+                I was responsible for the mobility subsystem
+                of our search and rescue robot. My main job
+                was designing the chassis and developing a
+                drive system that allowed the robot to move
+                through a maze, turn accurately and handle
+                uneven terrain.
+              </p>
+
+              <p class="competition-note">
+                Competition result: Top-three contender,
+                ranked #2 in the end-of-semester robot challenge.
+              </p>
+
+              <p class="tools">
+                Fusion 360 · 3D printing · N20 motors ·
+                Encoders · PI control
+              </p>
+
+              <details>
+
+                <summary>What I worked on</summary>
+
+                <ul>
+
+                  <li>
+                    I designed the chassis in Fusion 360,
+                    including motor mounts, enclosed wiring
+                    and mounting points for the other
+                    subsystems.
+                  </li>
+
+                  <li>
+                    I explored different mobility designs
+                    before choosing a tracked differential
+                    drive configuration for better traction
+                    and manoeuvrability.
+                  </li>
+
+                  <li>
+                    I used two 100:1 N20 geared motors,
+                    rubber tracks and custom carbon-fibre-
+                    reinforced 3D-printed sprockets.
+                  </li>
+
+                  <li>
+                    I worked with encoder feedback and PI
+                    motor control to improve straight-line
+                    movement and turning accuracy.
+                  </li>
+
+                  <li>
+                    I tested the robot on bumps, ramps and
+                    turns to understand its limitations and
+                    improve the design.
+                  </li>
+
+                  <li>
+                    The robot reached a speed of 0.187 m/s,
+                    with an 8 mm lateral error over 0.8 m
+                    in our best recorded straight-line trial.
+                  </li>
+
+                </ul>
+
+              </details>
+
+              <details class="assembly-video">
+
+                <summary>
+                  ▶ Watch the assembly animation (16 sec)
+                </summary>
+
+                <figure>
+
+                  <video controls
+                         playsinline
+                         preload="metadata"
+                         poster="images/tracked-robot-assembly-poster.jpg"
+                         aria-label="CAD animation showing assembly of the tracked rescue robot">
+
+                    <source src="videos/tracked-robot-assembly.mp4"
+                            type="video/mp4">
+
+                    Your browser does not support video playback.
+
+                    <a href="videos/tracked-robot-assembly.mp4">
+                      Open the assembly video
+                    </a>.
+
+                  </video>
+
+                  <figcaption>
+                    A short CAD animation showing how the
+                    robot's chassis, drive system, electronics
+                    and recovery mechanism fit together.
+                  </figcaption>
+
+                </figure>
+
+              </details>
+
+            </div>
+
+          </article>
+
+          <!--project 3: halalau-->
+
+          <article class="project">
+
+            <div class="project-media halalau-media"
+                 aria-label="HalalAU app demonstration and screenshots">
+
+              <a class="halalau-screenshot"
+                 href="images/halalau-scanner.jpg"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 aria-label="View full HalalAU scanner screenshot">
+
+                <img src="images/halalau-scanner.jpg"
+                     alt="HalalAU product scanner screenshot"
+                     loading="lazy">
+
+              </a>
+
+              <video class="halalau-video"
+                     controls
+                     playsinline
+                     preload="metadata"
+                     poster="images/halalau-video-poster.jpg"
+                     aria-label="Demonstration of the HalalAU mobile app">
+
+                <source src="videos/halalau-demo.mp4"
+                        type="video/mp4">
+
+                Your browser does not support this video.
+
+                <a href="videos/halalau-demo.mp4">
+                  Watch the HalalAU demo
+                </a>.
+
               </video>
-              <a class="halalau-screenshot" href="images/halalau-restaurants.jpg" target="_blank" rel="noopener noreferrer" aria-label="View full HalalAU restaurant screenshot">
-                <img src="images/halalau-restaurants.jpg" alt="HalalAU restaurant detail screenshot" loading="lazy">
+
+              <a class="halalau-screenshot"
+                 href="images/halalau-restaurants.jpg"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 aria-label="View full HalalAU restaurant screenshot">
+
+                <img src="images/halalau-restaurants.jpg"
+                     alt="HalalAU restaurant detail screenshot"
+                     loading="lazy">
+
               </a>
+
             </div>
+
             <div class="project-body">
-              <p class="meta">2026 · Personal project · In development</p>
+
+              <p class="meta">
+                2026 · Personal project · Android closed testing
+              </p>
+
               <h3>HalalAU Mobile App</h3>
-              <p>A Flutter app I'm building to make halal food easier to find in Australia. I've added over 200 restaurant listings and built a barcode scanner for checking product information.</p>
-              <p class="tools">Flutter · Dart · Supabase · PostgreSQL · Maps &amp; APIs</p>
-              <details><summary>What I built</summary><ul>
-                <li>Added and maintained a database of 200+ Australian restaurant listings, with location and halal-related information.</li>
-                <li>Built a barcode scanner that displays product details and ingredient-based assessment scores.</li>
-                <li>Made restaurant search and detail screens with maps, opening hours, menu links and favourites.</li>
-                <li>Implemented user accounts, community reports, location features and a Supabase backend.</li>
-                <li>The product scores and restaurant information are guidance for users, not halal certification.</li>
-              </ul></details>
+
+              <p>
+                HalalAU is a mobile app I've been developing
+                to make halal food easier to find in Australia.
+                I built it using Flutter and Dart, with
+                Supabase handling the backend and database.
+                The app includes a restaurant finder, an
+                ingredient-based barcode scanner and prayer
+                times.
+              </p>
+
+              <p>
+                I've built a database containing around
+                1,000 Australian restaurant listings and
+                approximately 750 product records, alongside
+                external product information accessed through
+                the Open Food Facts API.
+              </p>
+
+              <p class="tools">
+                Flutter · Dart · Supabase · PostgreSQL · SQL ·
+                REST APIs · Google Maps · Open Food Facts
+              </p>
+
+              <details>
+
+                <summary>What I built</summary>
+
+                <ul>
+
+                  <li>
+                    <strong>App development:</strong>
+                    I used Flutter and Dart to build the
+                    app's interface, navigation, restaurant
+                    finder, scanner, user profiles and
+                    assessment logic.
+                  </li>
+
+                  <li>
+                    <strong>Supabase backend:</strong>
+                    I use Supabase to manage the app's
+                    backend, including its PostgreSQL
+                    database, authentication, storage
+                    and backend functions.
+                  </li>
+
+                  <li>
+                    <strong>Database management:</strong>
+                    I designed and maintained database
+                    tables for restaurants and products
+                    using SQL. These contain addresses,
+                    coordinates, opening hours, ingredient
+                    information, halal statuses and
+                    supporting evidence.
+                  </li>
+
+                  <li>
+                    <strong>Authentication:</strong>
+                    I use Supabase Auth to manage user
+                    accounts and Google sign-in, allowing
+                    users to access account-related
+                    features.
+                  </li>
+
+                  <li>
+                    <strong>Image storage:</strong>
+                    I use Supabase Storage to manage
+                    restaurant images and other assets
+                    displayed throughout the app.
+                  </li>
+
+                  <li>
+                    <strong>Open Food Facts API:</strong>
+                    I integrated Open Food Facts, a free
+                    and open food product database, to
+                    retrieve product names, ingredients
+                    and images using barcode numbers.
+                    This allows the scanner to access
+                    products beyond my own database.
+                  </li>
+
+                  <li>
+                    <strong>Barcode scanning:</strong>
+                    I built a camera-based barcode scanner
+                    that reads product barcodes, retrieves
+                    product information and checks the
+                    ingredients against my assessment logic.
+                  </li>
+
+                  <li>
+                    <strong>Ingredient assessment:</strong>
+                    I developed a scoring system in Dart
+                    that assesses ingredients and flags
+                    items that may require further
+                    verification. The system distinguishes
+                    between certified halal products,
+                    products requiring checks and products
+                    with insufficient information.
+                    These assessments are guidance, not
+                    halal certification.
+                  </li>
+
+                  <li>
+                    <strong>Google Maps:</strong>
+                    I integrated the Google Maps SDK to
+                    display restaurant locations, markers
+                    and nearby restaurant distances.
+                    Users can search and filter restaurants
+                    based on their location and preferences.
+                  </li>
+
+                  <li>
+                    <strong>Restaurant information:</strong>
+                    I built individual restaurant pages
+                    containing addresses, opening hours,
+                    menus, halal information, photographs
+                    and links to supporting sources.
+                  </li>
+
+                  <li>
+                    <strong>Prayer times:</strong>
+                    I use the AlAdhan API to retrieve
+                    prayer times based on the user's
+                    location.
+                  </li>
+
+                  <li>
+                    <strong>Additional features:</strong>
+                    I worked on favourites, scan history,
+                    community reports, restaurant click
+                    tracking and optional in-app updates.
+                  </li>
+
+                  <li>
+                    <strong>Testing and reliability:</strong>
+                    I'm testing the Android app through
+                    Google Play closed testing, collecting
+                    feedback and improving database quality,
+                    security and the overall user experience.
+                  </li>
+
+                </ul>
+
+                <p class="note">
+                  Product data is provided in part by
+                  <a href="https://world.openfoodfacts.org/"
+                     target="_blank"
+                     rel="noopener noreferrer">
+                    Open Food Facts
+                  </a>.
+                  See its
+                  <a href="https://world.openfoodfacts.org/terms-of-use"
+                     target="_blank"
+                     rel="noopener noreferrer">
+                    data and image licensing terms
+                  </a>.
+                </p>
+
+              </details>
+
             </div>
+
           </article>
+
+          <!--project 4: robot arm kinematics-->
+
           <article class="project">
+
             <div class="project-media single-photo kinematics-photo">
-              <a class="media-img" href="images/robot-kinematics-lab.jpg" target="_blank" rel="noopener noreferrer" aria-label="View robot arm kinematics lab photo full size">
-                <img src="images/robot-kinematics-lab.jpg" alt="Robot arm in a university robotics lab with coloured shapes laid out for positioning and pick-and-place exercises" loading="lazy">
+
+              <a class="media-img"
+                 href="images/robot-kinematics-lab.jpg"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 aria-label="View robot arm kinematics lab photo full size">
+
+                <img src="images/robot-kinematics-lab.jpg"
+                     alt="Robot arm in a university robotics lab with coloured shapes laid out for positioning and pick-and-place exercises"
+                     loading="lazy">
+
               </a>
+
             </div>
+
             <div class="project-body">
-              <p class="meta">2026 · Robotics coursework</p>
+
+              <p class="meta">
+                2026 · Robotics coursework
+              </p>
+
               <h3>Robot Arm Kinematics</h3>
-              <p>Worked out how to move a robot arm to specific positions using joint angles, coordinate frames and forward and inverse kinematics.</p>
-              <p class="tools">Python · FK/IK · Transformation matrices · Optimisation</p>
-              <details><summary>What I worked on</summary><ul>
-                <li>Built forward-kinematics calculations with rotations, translations and homogeneous transforms.</li>
-                <li>Used numerical inverse kinematics to find joint configurations that reach target positions.</li>
-                <li>Mapped camera/image coordinates onto a keyboard workspace for a robot-arm positioning task.</li>
-                <li>Planned safer motion with raised approach positions and checked position errors and reachability.</li>
-              </ul></details>
+
+              <p>
+                In this robotics project, I worked out how
+                to move a robot arm to specific positions
+                by calculating its joint angles and the
+                relationships between different coordinate
+                frames using forward and inverse kinematics.
+              </p>
+
+              <p class="tools">
+                Python · FK/IK · Transformation matrices ·
+                Optimisation
+              </p>
+
+              <details>
+
+                <summary>What I worked on</summary>
+
+                <ul>
+
+                  <li>
+                    I built forward kinematics calculations
+                    using rotations, translations and
+                    homogeneous transformation matrices.
+                  </li>
+
+                  <li>
+                    I used numerical inverse kinematics
+                    to calculate joint configurations that
+                    could reach a target position.
+                  </li>
+
+                  <li>
+                    I mapped camera and image coordinates
+                    onto a keyboard workspace so the robot
+                    arm could move to the required position.
+                  </li>
+
+                  <li>
+                    I worked on planning safer movements
+                    by using raised approach positions
+                    before moving towards a target.
+                  </li>
+
+                  <li>
+                    I checked positioning errors and
+                    whether different targets were within
+                    the robot's reachable workspace.
+                  </li>
+
+                </ul>
+
+              </details>
+
             </div>
+
           </article>
+
+          <!--project 5: computer vision-->
+
           <article class="project">
-            <div class="project-media vision-gallery" aria-label="Computer-vision processing screenshots">
-              <a class="vision-slide" id="vision-marker" href="images/vision-marker-matching.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size marker-recognition and template-matching screenshot">
-                <img src="images/vision-marker-matching.png" alt="Marker recognition pipeline showing a camera image, thresholding, centring and template matching" loading="lazy">
+
+            <div class="project-media vision-gallery"
+                 aria-label="Computer-vision processing screenshots">
+
+              <a class="vision-slide"
+                 id="vision-marker"
+                 href="images/vision-marker-matching.png"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 aria-label="Open full-size marker-recognition screenshot">
+
+                <img src="images/vision-marker-matching.png"
+                     alt="Marker recognition pipeline showing a camera image, thresholding, centring and template matching"
+                     loading="lazy">
+
               </a>
-              <a class="vision-slide" id="vision-obstacles" href="images/vision-red-obstacles.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size red-obstacle computer-vision screenshot" hidden>
-                <img src="images/vision-red-obstacles.png" alt="Red obstacle detection with the recorded camera view, hue image, HSV mask and contour boundary" loading="lazy">
+
+              <a class="vision-slide"
+                 id="vision-obstacles"
+                 href="images/vision-red-obstacles.png"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 aria-label="Open full-size red-obstacle computer-vision screenshot"
+                 hidden>
+
+                <img src="images/vision-red-obstacles.png"
+                     alt="Red obstacle detection with camera view, hue image, HSV mask and contour boundary"
+                     loading="lazy">
+
               </a>
-              <div class="vision-switcher" role="group" aria-label="Choose a computer-vision screenshot">
-                <button type="button" aria-pressed="true" aria-controls="vision-marker">Marker matching</button>
-                <button type="button" aria-pressed="false" aria-controls="vision-obstacles">Red obstacles</button>
+
+              <div class="vision-switcher"
+                   role="group"
+                   aria-label="Choose a computer-vision screenshot">
+
+                <button type="button"
+                        aria-pressed="true"
+                        aria-controls="vision-marker">
+                  Marker matching
+                </button>
+
+                <button type="button"
+                        aria-pressed="false"
+                        aria-controls="vision-obstacles">
+                  Red obstacles
+                </button>
+
               </div>
+
             </div>
+
             <div class="project-body">
-              <p class="meta">2026 · Robotics coursework</p>
+
+              <p class="meta">
+                2026 · Robotics coursework
+              </p>
+
               <h3>Vision-Guided Pick &amp; Place</h3>
-              <p>Used computer vision to find coloured objects, calculate their positions and guide a robot arm through pick-and-place tasks.</p>
-              <p class="tools">Python · OpenCV · HSV filtering · Homography</p>
-              <details><summary>What I worked on</summary><ul>
-                <li>Detected objects using HSV colour thresholding, opening/closing filters and contour detection.</li>
-                <li>Found object centres and used homography to convert pixel positions to robot coordinates.</li>
-                <li>Connected the detection results to robot movement commands and pick-and-place sequences.</li>
-                <li>Tested in CoppeliaSim and on physical hardware, working through calibration and suction issues.</li>
-              </ul></details>
+
+              <p>
+                I used Python and OpenCV to identify
+                coloured objects and work out where a
+                robot arm needed to move to pick them up.
+                The aim was to use camera information to
+                control the robot rather than manually
+                entering the position of each object.
+              </p>
+
+              <p class="tools">
+                Python · OpenCV · HSV filtering · Homography
+              </p>
+
+              <details>
+
+                <summary>What I worked on</summary>
+
+                <ul>
+
+                  <li>
+                    I used HSV colour thresholding,
+                    morphological opening and closing,
+                    and contour detection to isolate
+                    objects from the camera image.
+                  </li>
+
+                  <li>
+                    I worked with marker recognition and
+                    template matching to identify visual
+                    features.
+                  </li>
+
+                  <li>
+                    I calculated object centres and used
+                    homography to convert pixel coordinates
+                    into coordinates the robot could use.
+                  </li>
+
+                  <li>
+                    I connected the detection results to
+                    robot movement commands and pick-and-
+                    place sequences.
+                  </li>
+
+                  <li>
+                    I tested the system in CoppeliaSim
+                    and on physical hardware, working
+                    through issues involving calibration
+                    and the suction mechanism.
+                  </li>
+
+                </ul>
+
+              </details>
+
             </div>
+
           </article>
+
+          <!--project 6: elevator control system-->
+
           <article class="project">
-            <div class="project-media diagram-cover code-cover" role="img" aria-label="Example C-language code showing a basic elevator controller state transition">
-              <pre><span>// Controller states</span>
+
+            <div class="project-media diagram-cover code-cover"
+                 role="img"
+                 aria-label="Example elevator controller state transition">
+
+              <pre><span>//controller states</span>
 IDLE  →  MOVING
            ↓
        DOORS_OPEN
            ↓
          IDLE</pre>
+
             </div>
+
             <div class="project-body">
-              <p class="meta">2026 · Systems programming assignment</p>
+
+              <p class="meta">
+                2026 · Systems programming assignment
+              </p>
+
               <h3>Elevator Control System</h3>
-              <p>A C programming project involving elevator calls, multiple communicating programs and safety-related behaviour.</p>
-              <p class="tools">C · Linux · Concurrency · Automated testing</p>
-              <details><summary>What I worked on</summary><ul>
-                <li>Implemented and debugged programs responsible for elevator behaviour and communication.</li>
-                <li>Handled requests, state changes, safety conditions and synchronisation between components.</li>
-                <li>Used automated test suites in a Linux environment to identify and fix issues.</li>
-              </ul></details>
+
+              <p>
+                I built a multi-process elevator control
+                system in C. The main challenge was
+                getting separate programs to communicate
+                reliably while handling elevator requests,
+                changing states and monitoring safety
+                conditions.
+              </p>
+
+              <p class="tools">
+                C · Linux · Concurrency · Shared memory ·
+                Automated testing
+              </p>
+
+              <details>
+
+                <summary>What I worked on</summary>
+
+                <ul>
+
+                  <li>
+                    I implemented and debugged separate
+                    programs for elevator cars, the main
+                    controller, external call requests,
+                    internal controls and safety monitoring.
+                  </li>
+
+                  <li>
+                    I used shared memory and synchronisation
+                    techniques to allow different processes
+                    to communicate and access elevator
+                    information safely.
+                  </li>
+
+                  <li>
+                    I worked with elevator state transitions,
+                    including movement, stopping, opening
+                    doors and closing doors.
+                  </li>
+
+                  <li>
+                    I implemented safety-related behaviour
+                    including emergency stops, overload
+                    detection, door obstructions and
+                    heartbeat monitoring.
+                  </li>
+
+                  <li>
+                    I used automated test suites in a
+                    Linux environment to identify and fix
+                    issues across the separate components.
+                  </li>
+
+                </ul>
+
+              </details>
+
             </div>
+
           </article>
+
+          <!--project 7: unity pixel art game-->
+
+          <article class="project">
+
+            <div class="project-media single-photo">
+
+              <a class="media-img"
+                 href="images/unity-game.png"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 aria-label="View full screenshot of my pixel art game">
+
+                <img src="images/unity-game.png"
+                     alt="My original top-down 2D pixel art game developed in Unity"
+                     loading="lazy">
+
+              </a>
+
+            </div>
+
+            <div class="project-body">
+
+              <p class="meta">
+                Personal project · Game development
+              </p>
+
+              <h3>2D Pixel Art RPG</h3>
+
+              <p>
+                I developed a top-down 2D RPG prototype
+                using Unity and C#. I also created all
+                the pixel art myself, including the
+                characters, enemies, items, trees,
+                flowers and the environment.
+              </p>
+
+              <p>
+                I wanted to learn how games were made from
+                both a programming and artistic perspective,
+                so I worked on the gameplay systems as well
+                as creating my own visual assets.
+              </p>
+
+              <p class="tools">
+                Unity · C# · Original pixel art ·
+                Game development · UI
+              </p>
+
+              <details>
+
+                <summary>What I worked on</summary>
+
+                <ul>
+
+                  <li>
+                    I programmed player movement and
+                    gameplay mechanics using C# and Unity.
+                  </li>
+
+                  <li>
+                    I worked on enemy behaviour, player
+                    health, collectible items, coins
+                    and player statistics.
+                  </li>
+
+                  <li>
+                    I designed and drew all the original
+                    pixel art assets myself, including
+                    the player character, enemies,
+                    environmental objects and items.
+                  </li>
+
+                  <li>
+                    I built the game's environment using
+                    my own pixel art and organised the
+                    different objects within Unity.
+                  </li>
+
+                  <li>
+                    I worked on user interface elements
+                    such as health bars, player statistics
+                    and item displays.
+                  </li>
+
+                  <li>
+                    This project helped me understand how
+                    separate scripts and game systems
+                    interact, and how programming and
+                    visual design come together to create
+                    a playable game.
+                  </li>
+
+                </ul>
+
+              </details>
+
+            </div>
+
+          </article>
+
         </div>
+
       </div>
+
     </section>
-    <section id="about" class="section" aria-labelledby="about-heading">
+
+    <!--about me-->
+
+    <section id="about"
+             class="section"
+             aria-labelledby="about-heading">
+
       <div class="wrap">
-        <div class="section-head"><h2 id="about-heading">A bit about me</h2></div>
-        <div class="about-cols">
-          <div>
-            <p>I'm doing a Bachelor of Engineering (Honours) in Mechatronics at QUT. I enjoy projects where I get to combine physical hardware with code — and then test whether it actually does what it's meant to do.</p>
-            <p>At the moment I'm most interested in learning more about PLCs, industrial control systems and automation. I've also been building mobile apps in my own time.</p>
-            <p>I'm using this page to keep a record of projects I've worked on and what I learned along the way.</p>
-          </div>
-          <div><h3>Tools &amp; skills</h3><ul class="skills">
-            <li><b>Programming</b>Python, C, Dart / Flutter, SQL</li>
-            <li><b>Robotics &amp; control</b>Motor control, encoders, PI/PID, kinematics</li>
-            <li><b>Design &amp; prototyping</b>Fusion 360, 3D printing, PCB work, electronics assembly</li>
-            <li><b>Other tools</b>Raspberry Pi, Linux, GitHub, Supabase, OpenCV</li>
-          </ul></div>
+
+        <div class="section-head">
+          <h2 id="about-heading">A bit about me</h2>
         </div>
+
+        <div class="about-cols">
+
+          <div>
+
+            <p>
+              I'm doing a Bachelor of Engineering (Honours)
+              in Mechatronics at QUT. I enjoy projects where
+              I get to combine physical hardware with code
+              and then test whether it actually does what
+              it's meant to do.
+            </p>
+
+            <p>
+              At the moment I'm most interested in learning
+              more about PLCs, industrial control systems
+              and automation. I want to eventually become
+              a control systems engineer.
+            </p>
+
+            <p>
+              I'm using this page to keep a record of
+              projects I've worked on and what I learned
+              along the way.
+            </p>
+
+          </div>
+
+          <div>
+
+            <h3>Tools &amp; skills</h3>
+
+            <ul class="skills">
+
+              <li>
+                <b>Programming</b>
+                Python, C, C#, Dart / Flutter, SQL
+              </li>
+
+              <li>
+                <b>Robotics &amp; control</b>
+                Motor control, encoders, PI/PID,
+                kinematics
+              </li>
+
+              <li>
+                <b>Design &amp; prototyping</b>
+                Fusion 360, 3D printing, PCB work,
+                electronics assembly
+              </li>
+
+              <li>
+                <b>Software &amp; backend development</b>
+                Flutter, Supabase, PostgreSQL,
+                REST APIs, database management
+              </li>
+
+              <li>
+                <b>Other tools</b>
+                Raspberry Pi, Linux, GitHub, OpenCV,
+                CoppeliaSim
+              </li>
+
+              <li>
+                <b>Game development &amp; digital art</b>
+                Unity, 2D game development, original
+                pixel art
+              </li>
+
+            </ul>
+
+          </div>
+
+        </div>
+
       </div>
+
     </section>
-    <section class="contact" id="contact" aria-labelledby="contact-heading">
+
+    <!--contact-->
+
+    <section class="contact"
+             id="contact"
+             aria-labelledby="contact-heading">
+
       <div class="wrap box">
-        <div><h2 id="contact-heading">Get in touch</h2><p>Happy to chat about projects, internships and engineering opportunities.</p><p class="setup-note" id="contact-setup-note">Add your links in the site settings before publishing.</p></div>
-        <div class="contact-links"><a data-url="email" hidden href="#">Email me &nearr;</a><a data-url="github" hidden href="#" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a><a data-url="linkedin" hidden href="#" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a><a data-url="resume" hidden href="#">Resume &darr;</a></div>
+
+        <div>
+
+          <h2 id="contact-heading">Get in touch</h2>
+
+          <p>
+            Happy to chat about projects, internships
+            and engineering opportunities.
+          </p>
+
+          <p class="setup-note" id="contact-setup-note">
+            Add your links in the site settings before publishing.
+          </p>
+
+        </div>
+
+        <div class="contact-links">
+
+          <a data-url="email"
+             hidden
+             href="#">
+            Email me &nearr;
+          </a>
+
+          <a data-url="github"
+             hidden
+             href="#"
+             target="_blank"
+             rel="noopener noreferrer">
+            GitHub &nearr;
+          </a>
+
+          <a data-url="linkedin"
+             hidden
+             href="#"
+             target="_blank"
+             rel="noopener noreferrer">
+            LinkedIn &nearr;
+          </a>
+
+          <a data-url="resume"
+             hidden
+             href="#">
+            Resume &darr;
+          </a>
+
+        </div>
+
       </div>
+
     </section>
+
   </main>
-  <footer><div class="wrap">© <span id="year">2026</span> Saayer Javed. Made with plain HTML &amp; CSS.</div></footer>
+
+  <!--footer-->
+
+  <footer>
+
+    <div class="wrap">
+      &copy; <span id="year">2026</span>
+      Saayer Javed. Made with plain HTML &amp; CSS.
+    </div>
+
+  </footer>
+
   <script>
-    // Fill in your real links here. Blank values are hidden on the site.
+
+    //website links
+
     const SITE_CONFIG = {
       email: "",
       github: "https://github.com/DeenincSJ",
       linkedin: "",
-      resume: "", // e.g. "resume.pdf"
-      // Add your personal links above; leave unknown ones blank.
+      resume: ""
     };
-    document.getElementById("year").textContent = new Date().getFullYear();
+
+    //update footer year
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    //configure website links
+
     document.querySelectorAll("[data-url]").forEach(link => {
+
       const kind = link.dataset.url;
-      if (!SITE_CONFIG[kind]) return;
-      link.href = kind === "email" ? "mailto:" + SITE_CONFIG.email : SITE_CONFIG[kind];
+
+      if (!SITE_CONFIG[kind]) {
+        return;
+      }
+
+      link.href = kind === "email"
+        ? "mailto:" + SITE_CONFIG.email
+        : SITE_CONFIG[kind];
+
       link.hidden = false;
+
     });
-    if (SITE_CONFIG.email || SITE_CONFIG.github || SITE_CONFIG.linkedin) {
-      document.getElementById("contact-setup-note").hidden = true;
+
+    if (
+      SITE_CONFIG.email ||
+      SITE_CONFIG.github ||
+      SITE_CONFIG.linkedin
+    ) {
+      document.getElementById(
+        "contact-setup-note"
+      ).hidden = true;
     }
 
-    // Switch between the two full-size computer-vision screenshots.
+    //computer vision screenshot switcher
+
     document.querySelectorAll(".vision-gallery").forEach(gallery => {
-      const slides = Array.from(gallery.querySelectorAll(".vision-slide"));
-      const buttons = Array.from(gallery.querySelectorAll(".vision-switcher button"));
+
+      const slides = Array.from(
+        gallery.querySelectorAll(".vision-slide")
+      );
+
+      const buttons = Array.from(
+        gallery.querySelectorAll(".vision-switcher button")
+      );
+
       buttons.forEach((button, selectedIndex) => {
+
         button.addEventListener("click", () => {
+
           slides.forEach((slide, index) => {
+
             slide.hidden = index !== selectedIndex;
+
           });
+
           buttons.forEach((item, index) => {
-            item.setAttribute("aria-pressed", String(index === selectedIndex));
+
+            item.setAttribute(
+              "aria-pressed",
+              String(index === selectedIndex)
+            );
+
           });
+
         });
+
       });
+
     });
+
   </script>
+
 </body>
 </html>
